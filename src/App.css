@@ -1,0 +1,650 @@
+/* ==========================================================================
+   1. COLOR TOKENS & SYSTEM VARIABLE CORE
+   ========================================================================== */
+:root {
+  --bg-primary-surface: #0f172a;
+  --bg-workspace-main: #f8fafc;
+  --bg-card-element: #ffffff;
+  --border-clean: #e2e8f0;
+  --border-focus: #3b82f6;
+  
+  --color-green: #10b981;
+  --color-red: #ef4444;
+  --color-blue: #3b82f6;
+  --color-purple: #8b5cf6;
+  
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-workspace-main);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   2. APPARATUS MAIN CONTAINER LAYOUT STRUCTURE
+   ========================================================================== */
+.dashboardContainer {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* PERSISTENT SIDEBAR DESIGN */
+.dashboardSidebar {
+  width: 280px;
+  background-color: var(--bg-primary-surface);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 24px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.sidebarBrand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brandIcon {
+  font-size: 1.8rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandDetails h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 0.05em;
+}
+
+.brandDetails span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 2px;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 48px 0 auto 0;
+}
+
+.navBtnElement {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: var(--transition-smooth);
+}
+
+.navBtnElement:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.navBtnElement.active {
+  background-color: var(--border-focus);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.sidebarProfileFooter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: rgba(255, 255, 255, 0.04);
+  padding: 12px;
+  border-radius: var(--radius-md);
+}
+
+.profileAvatar {
+  background-color: var(--color-purple);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.profileMeta h4 {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.profileMeta p {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
+}
+
+/* WORKSPACE CONTAINER WRAPPER */
+.dashboardWorkspace {
+  flex-grow: 1;
+  padding: 40px max(24px, 4vw);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* WORKSPACE TOP HEADER LAYOUT */
+.workspaceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.headerContext h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px 0;
+}
+
+.headerContext p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.headerActionsRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.timePeriodSelect {
+  background-color: var(--bg-card-element);
+  border: 1px solid var(--border-clean);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.liveStatusIndicator {
+  background-color: #f1f5f9;
+  border: 1px solid var(--border-clean);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-green);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+}
+
+/* ==========================================================================
+   3. REUSABLE CONTAINER PANELS AND GRIDS
+   ========================================================================== */
+.pageWorkspace {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@keyframes panelFadeIn {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animFadeInUp {
+  animation: panelFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* KPI OVERVIEW GRID */
+.kpiMetricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.kpiCardMetric {
+  background-color: var(--bg-card-element);
+  border: 1px solid var(--border-clean);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpiLabel {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.kpiValue {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 12px 0 6px 0;
+  font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.kpiSubtext {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* TEXT COLOR DECORATIONS */
+.textGreen { color: var(--color-green); }
+.textRed { color: var(--color-red); }
+.textBlue { color: var(--color-blue); }
+.textPurple { color: var(--color-purple); }
+.textMuted { color: var(--text-muted); }
+.fontWeight600 { font-weight: 600; }
+.fontCode { font-family: SFMono-Regular, Consolas, monospace; }
+
+/* REUSABLE DOUBLE SPLIT INTERFACE GRID */
+.workspaceSplitLayoutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .workspaceSplitLayoutGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.analyticsDisplayCard {
+  background-color: var(--bg-card-element);
+  border: 1px solid var(--border-clean);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.analyticsDisplayCard h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.summaryDataRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-clean);
+  font-size: 0.95rem;
+}
+
+.summaryValue {
+  font-weight: 700;
+}
+
+.progressBarContainer {
+  background-color: #f1f5f9;
+  height: 8px;
+  border-radius: 4px;
+  margin: 24px 0 12px 0;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  background-color: var(--color-purple);
+  height: 100%;
+  border-radius: 4px;
+}
+
+.hintText {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* RECENT ACTIVITY LIST CONTAINER */
+.compactActivityList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.activityItemRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.activityBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.bgGreen { background-color: rgba(16, 185, 129, 0.1); }
+.bgRed { background-color: rgba(239, 68, 68, 0.1); }
+
+.activityDetails {
+  flex-grow: 1;
+}
+
+.activityDetails h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.activityDetails span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.activityAmount {
+  font-family: SFMono-Regular, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   4. TABULAR DATA MATRIX LOG COMPONENTS
+   ========================================================================== */
+.tableComponentCard {
+  background-color: var(--bg-card-element);
+  border: 1px solid var(--border-clean);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tableComponentCard h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.tableScrollContainer {
+  overflow-x: auto;
+}
+
+.dashboardDataTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.dashboardDataTable th {
+  background-color: #f8fafc;
+  color: var(--text-muted);
+  padding: 14px 16px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-clean);
+}
+
+.dashboardDataTable td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-clean);
+  vertical-align: middle;
+}
+
+.dashboardDataTable tr:last-child td {
+  border-bottom: none;
+}
+
+/* STATUS PILLS AND LABELS */
+.statusPillElement {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pillGreen { background-color: rgba(16, 185, 129, 0.1); color: var(--color-green); }
+.pillRed { background-color: rgba(239, 68, 68, 0.1); color: var(--color-red); }
+.pillDefault { background-color: #f1f5f9; color: var(--text-main); }
+.pillWarning { background-color: #fffbeb; color: #d97706; }
+
+.tableFooterSummarySummary {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-clean);
+  text-align: right;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   5. INTERACTIVE CRUD DATA CAPTURE LAYER (FORM INPUTS)
+   ========================================================================== */
+.dataActionFormCard {
+  background-color: var(--bg-card-element);
+  border: 1px solid var(--border-clean);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.dataActionFormCard h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.horizontalFormPipeline {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.formInputBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.formInputBlock.compactBlock {
+  flex-grow: 0;
+  min-width: 160px;
+}
+
+.formInputBlock label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.dashboardFormInput {
+  background-color: #f8fafc;
+  border: 1px solid var(--border-clean);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: var(--transition-smooth);
+}
+
+.dashboardFormInput:focus {
+  border-color: var(--border-focus);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.formPipelineSubmitBtn {
+  background-color: var(--text-main);
+  color: #ffffff;
+  border: none;
+  padding: 13px 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.formPipelineSubmitBtn:hover {
+  background-color: var(--border-focus);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.alignSelfEnd {
+  align-self: flex-end;
+}
+
+.tableCellInlineInput {
+  width: 80px;
+  border: 1px solid var(--border-clean);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-family: SFMono-Regular, Consolas, monospace;
+  font-weight: 600;
+  outline: none;
+}
+
+.tableCellInlineInput:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+/* ==========================================================================
+   6. SECURITY SETTINGS CONTROL & LOG DESIGN
+   ========================================================================== */
+.settingsControlFormBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.checkboxRow {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.checkboxRow label {
+  text-transform: none;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.terminalLoggingCanvas {
+  background-color: var(--bg-primary-surface);
+  color: #94a3b8;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  font-family: SFMono-Regular, Consolas, Menlo, monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  height: 220px;
+  overflow-y: auto;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logLine {
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   7. BREAKPOINTS & RESPONSIVE LAYOUT MATRIX
+   ========================================================================== */
+@media (max-width: 850px) {
+  .dashboardContainer {
+    flex-direction: column;
+  }
+  
+  .dashboardSidebar {
+    width: 100%;
+    padding: 20px;
+  }
+  
+  .sidebarNav {
+    margin: 20px 0;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  
+  .navBtnElement {
+    white-space: nowrap;
+    padding: 10px 14px;
+  }
+  
+  .sidebarProfileFooter {
+    display: none;
+  }
+  
+  .dashboardWorkspace {
+    padding: 24px;
+  }
+  
+  .horizontalFormPipeline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .formInputBlock.compactBlock {
+    width: 100%;
+  }
+  
+  .formPipelineSubmitBtn {
+    width: 100%;
+    text-align: center;
+  }
+}
